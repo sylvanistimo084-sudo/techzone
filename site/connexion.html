@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .page-connexion,
+        .page-inscription {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        
+        .connexion-content,
+        .inscription-content {
+            background-color: #fff;
+            padding: 50px 100px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            width: 300px;
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2563eb;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background-color: #1d4ed8;
+        }
+        
+        .switch-form {
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .switch-form a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+        
+        .switch-form a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+
+<body>
+    <!-- connexion -->
+    <div class="page-connexion" id="login">
+        <div class="connexion-content">
+            <h2>Connexion</h2>
+            <form action="" method="post">
+                <label for="email">Email</label><br>
+                <input type="text" id="email" name="email" required>
+
+                <label for="password">Mot de passe</label><br>
+                <input type="password" id="password" name="password" required>
+
+                <button type="submit">Se connecter</button>
+
+                <div class="switch-form">
+                    <p>Pas encore de compte ? <a href="#" id="show-sign-in">Inscrivez-vous ici</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!--inscription-->
+    <div class="page-inscription" id="sign-in">
+        <div class="inscription-content">
+            <h2>Inscription</h2>
+            <form action="" method="post">
+                <label for="username">Nom d'utilisateur</label><br>
+                <input type="text" id="username" name="username" required>
+
+                <label for="email">Email</label><br>
+                <input type="text" id="email" name="email" required>
+
+                <label for="password">Mot de passe</label><br>
+                <input type="password" id="password" name="password" required>
+
+                <button type="submit">S'inscrire</button>
+
+                <div class="switch-form">
+                    <p>Déjà un compte ? <a href="#" id="show-login">Connectez-vous ici</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript pour basculer entre les formulaires de connexion et d'inscription
+        document.getElementById('show-sign-in').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('login').style.display = 'none';
+            document.getElementById('sign-in').style.display = 'flex';
+        });
+
+        document.getElementById('show-login').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('sign-in').style.display = 'none';
+            document.getElementById('login').style.display = 'flex';
+        });
+
+        // Initialement, afficher le formulaire de connexion et masquer celui d'inscription
+        document.getElementById('login').style.display = 'flex';
+        document.getElementById('sign-in').style.display = 'none';
+    </script>
+</body>
+
+</html>

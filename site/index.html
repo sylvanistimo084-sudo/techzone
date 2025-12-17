@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="index-style.css">
+    <title>TechZone</title>
+
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-laptop-code"></i>
+                    <span>TechZone</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a class="lien-section" href="#" data-section="principal" class="active"><i class="fas fa-home"></i> Accueil</a></li>
+                        <li><a class="lien-section" href="#" data-section="produits"><i class="fas fa-box"></i> Produits</a></li>
+                        <li><a class="categorie-lien" href="#"><i class="fas fa-list"></i> Catégories</a></li>
+                        <li><a href="#"><i class="fas fa-percent"></i> Promotions</a></li>
+                        <li><a href="#"><i class="fas fa-info-circle"></i> À propos</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> Contact</a></li>
+                    </ul>
+                </nav>
+                <!-- Hamburger pour mobile -->
+                <button class="hamburger" aria-label="Menu" aria-expanded="false">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+                <div class="header-actions">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Rechercher un produit...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                    <button class="icon-btn"><i class="far fa-user"></i></button>
+                    <button class="icon-btn"><i class="far fa-heart"></i></button>
+                    <button id="bt-panier" class="icon-btn"><i class="fas fa-shopping-cart"></i></button>
+
+
+                </div>
+                <div class="content-connexion">
+                    <a href="#" class="connexion" id="login-btn">Connexion</a>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!--panier-->
+
+    <main id="panier">
+        <section class="cart-page">
+            <div class="cart-header">
+                <h1>Votre panier</h1>
+                <div>
+                    <button id="retour-achat" class="btn btn-outline"><i class="fas fa-arrow-left"></i>Continuer vos achats</button>
+
+                </div>
+            </div>
+
+            <div class="flex-row">
+                <div style="flex:1;">
+                    <table class="cart-table" aria-label="Panier">
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Prix</th>
+                                <th>Quantité</th>
+                                <th>Sous-total</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="cart-items">
+                            <!-- items injected here -->
+                        </tbody>
+                    </table>
+
+                    <p style="margin-top:12px;color:var(--gray);">Les modifications sont sauvegardées localement dans votre navigateur.</p>
+                </div>
+
+                <aside style="width:320px;">
+                    <div class="summary">
+                        <h3>Récapitulatif</h3>
+                        <div style="display:flex;justify-content:space-between;margin:12px 0;"><span>Sous-total</span><span id="subtotal">0 F</span></div>
+                        <div style="display:flex;justify-content:space-between;margin:12px 0;"><span>Livraison</span><span id="shipping">0 F</span></div>
+                        <div style="display:flex;justify-content:space-between;font-weight:700;margin-top:8px;"><span>Total</span><span id="total">0 F</span></div>
+                        <button id="checkout" class="btn btn-primary" style="width:100%;margin-top:12px;">Passer à la caisse</button>
+                        <button id="clear-cart" class="btn btn-outline" style="width:100%;margin-top:8px;">Vider le panier</button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+
+
+    <!--menu categorie-->
+    <section id="menu-categorie">
+        <div class="menu-content">
+            <!-- Bouton de retour spécifique au panneau catégories -->
+            <button id="close-categories" class="btn btn-outline">⬅️ Retour</button>
+            <h1 style="text-align: center; color:var(--light); text-decoration:underline; ;"><i class="fas fa-list" style="margin-right: 10px"></i>Categories</h1>
+            <ul>
+                <li><button class="bt-categorie"><i class="fas fa-mobile-alt"></i>Smartphones</button></li>
+                <li><button class="bt-categorie"><i class="fas fa-laptop"></i>Ordinateurs</button></li>
+                <li><button class="bt-categorie"><i class="fas fa-tablet-alt"></i>Tablettes</button></li>
+                <li><button class="bt-categorie"><i class="fas fa-headphones"></i>Audio</button></li>
+                <li><button class="bt-categorie"><i class="fas fa-tv"></i>TV & Vidéo</button></li>
+                <li><button class="bt-categorie"><i class="fas fa-gamepad"></i>Gaming</button></li>
+            </ul>
+        </div>
+    </section>
+
+    <!--partie principale-->
+
+    <main id="principal" class="content-section active">
+        <!--Accueil-->
+
+        <section id="accueil">
+            <div class="accueil-container">
+                <div class="titre">
+                    <div>
+                        <h1>Découvrez les Dernières Innovations Technologiques</h1>
+                        <p>
+                            Des smartphones aux ordinateurs portables en passant par les accessoires connectés, trouvez tout ce dont vous avez besoin au meilleur prix.
+                        </p><br>
+
+                        <a href="" class="btn-titre"><i class="fas fa-rocket"></i> Decouvrir Nos Produits </a>
+                    </div>
+
+                </div>
+                <div class="image-titre">
+                    <div class="image-T">
+                        <img src="imgs/img-titre.jpg" alt="">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!--Categorie-->
+
+        <section id="categorie">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Catégories Populaires</h2>
+                    <p>Parcourez nos principales catégories de produits électroniques</p>
+                </div>
+                <div class="category-grid">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Smartphones</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <h3>Ordinateurs</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-tablet-alt"></i>
+                        </div>
+                        <h3>Tablettes</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-headphones"></i>
+                        </div>
+                        <h3>Audio</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-tv"></i>
+                        </div>
+                        <h3>TV & Vidéo</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h3>Gaming</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--Nouveautés-->
+        <section id="nouveautes">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Nouveautés</h2>
+                    <p>Découvrez nos dernières arrivées en matière de technologie</p>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-badge">Nouveau</div>
+                        <div class="product-image">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>Smartphone Pro X</h3>
+                            <p>Écran 6.7", 256GB, Appareil photo triple 108MP</p>
+                            <div class="product-price">
+                                <span class="current-price">195000 F</span>
+                                <span class="original-price">250000 F</span>
+                            </div>
+                            <div class="product-actions">
+                                <a href="#" class="btn btn-primary btn-small">Acheter</a>
+                                <button class="btn btn-outline btn-icon"><i class="far fa-heart"></i></button>
+                                <button class="btn btn-outline btn-icon"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-badge">Promo</div>
+                        <div class="product-image">
+                            <i class="fas fa-headphones"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>Écouteurs Pro Sound</h3>
+                            <p>Annulation de bruit active, autonomie 30h</p>
+                            <div class="product-price">
+                                <span class="current-price">8500 F</span>
+                                <span class="original-price">10000 F</span>
+                            </div>
+                            <div class="product-actions">
+                                <a href="#" class="btn btn-primary btn-small">Acheter</a>
+                                <button class="btn btn-outline btn-icon"><i class="far fa-heart"></i></button>
+                                <button class="btn btn-outline btn-icon"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-badge">Nouveau</div>
+                        <div class="product-image">
+                            <i class="fas fa-smartwatch"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>Smart Watch Elite</h3>
+                            <p>Suivi santé avancé, GPS intégré, étanche</p>
+                            <div class="product-price">
+                                <span class="current-price">19500 F</span>
+                            </div>
+                            <div class="product-actions">
+                                <a href="#" class="btn btn-primary btn-small">Acheter</a>
+                                <button class="btn btn-outline btn-icon"><i class="far fa-heart"></i></button>
+                                <button class="btn btn-outline btn-icon"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>Laptop Ultra Pro</h3>
+                            <p>Processeur i7, 16GB RAM, SSD 1TB, écran 4K</p>
+                            <div class="product-price">
+                                <span class="current-price">220000 F</span>
+                            </div>
+                            <div class="product-actions">
+                                <a href="#" class="btn btn-primary btn-small">Acheter</a>
+                                <button class="btn btn-outline btn-icon"><i class="far fa-heart"></i></button>
+                                <button class="btn btn-outline btn-icon"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!--Abonnement-->
+
+        <section id="abonnement">
+            <div class="container">
+                <div class="subscription-content">
+                    <h2>Abonnez-vous et économisez !</h2>
+                    <p>Rejoignez notre programme d'abonnement TechClub et bénéficiez d'avantages exclusifs : livraison gratuite, accès anticipé aux nouveautés et réductions spéciales.</p>
+                    <a href="#" class="btn btn-primary btn-large"><i class="fas fa-crown"></i> Découvrir TechClub</a>
+
+                    <div class="benefits">
+                        <div class="benefit">
+                            <i class="fas fa-shipping-fast"></i>
+                            <h3>Livraison Gratuite</h3>
+                            <p>Sur toutes vos commandes, sans minimum d'achat</p>
+                        </div>
+                        <div class="benefit">
+                            <i class="fas fa-clock"></i>
+                            <h3>Accès Anticipé</h3>
+                            <p>Soyez les premiers à découvrir nos nouveaux produits</p>
+                        </div>
+                        <div class="benefit">
+                            <i class="fas fa-tags"></i>
+                            <h3>Réductions Exclusives</h3>
+                            <p>Jusqu'à 20% de réduction sur une sélection de produits</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Meilleures Ventes Section -->
+
+        <section id="ventes">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Meilleures Ventes</h2>
+                    <p>Les produits les plus populaires de notre boutique</p>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-badge">Bestseller</div>
+                        <div class="product-image">
+                            <i class="fas fa-tablet-alt"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>Tablette Pro 10</h3>
+                            <p>Écran 10.5", Stylo inclus, 128GB de stockage</p>
+                            <div class="product-price">
+                                <span class="current-price">280000 F</span>
+                            </div>
+                            <div class="product-actions">
+                                <a href="#" class="btn btn-primary btn-small">Acheter</a>
+                                <button class="btn btn-outline btn-icon"><i class="far fa-heart"></i></button>
+                                <button class="btn btn-outline btn-icon"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas fa-speaker"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>Enceinte Smart Sound</h3>
+                            <p>Son 360°, Assistant vocal intégré</p>
+                            <div class="product-price">
+                                <span class="current-price">150000 F</span>
+                            </div>
+                            <div class="product-actions">
+                                <a href="#" class="btn btn-primary btn-small">Acheter</a>
+                                <button class="btn btn-outline btn-icon"><i class="far fa-heart"></i></button>
+                                <button class="btn btn-outline btn-icon"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-badge">Bestseller</div>
+                        <div class="product-image">
+                            <i class="fas fa-vr-cardboard"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>Casque Réalité Virtuelle</h3>
+                            <p>Écran 4K, Tracking précis, Confort optimal</p>
+                            <div class="product-price">
+                                <span class="current-price">300000 F</span>
+                            </div>
+                            <div class="product-actions">
+                                <a href="#" class="btn btn-primary btn-small">Acheter</a>
+                                <button class="btn btn-outline btn-icon"><i class="far fa-heart"></i></button>
+                                <button class="btn btn-outline btn-icon"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas fa-drone"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>Drone Pro 4K</h3>
+                            <p>Caméra 4K, Autonomie 30min, GPS intégré</p>
+                            <div class="product-price">
+                                <span class="current-price">420000 F</span>
+                            </div>
+                            <div class="product-actions">
+                                <a href="#" class="btn btn-primary btn-small">Acheter</a>
+                                <button class="btn btn-outline btn-icon"><i class="far fa-heart"></i></button>
+                                <button class="btn btn-outline btn-icon"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Testimonials Section -->
+
+        <section id="avis">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Avis Clients</h2>
+                    <p>Découvrez ce que nos clients pensent de nos produits et services</p>
+                </div>
+                <div class="testimonial-grid">
+                    <div class="testimonial">
+                        <p>J'ai acheté le Smartphone Pro X et je suis impressionné par sa qualité. La livraison était rapide et l'emballage soigné. Je recommande !</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="author-info">
+                                <h4>Marie Dubois</h4>
+                                <p>Paris, France</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial">
+                        <p>Service client exceptionnel ! J'ai eu un problème avec ma commande et ils ont tout résolu en moins de 24h. Produits de qualité et prix compétitifs.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="author-info">
+                                <h4>Thomas Martin</h4>
+                                <p>Lyon, France</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial">
+                        <p>Je suis abonné TechClub depuis 6 mois et les avantages sont réels. J'ai économisé plus de 200€ grâce aux réductions exclusives. À recommander !</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="author-info">
+                                <h4>Sophie Leroy</h4>
+                                <p>Marseille, France</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- caractéristiques -->
+
+        <section id="caracteristiques">
+            <div class="container">
+                <div class="feature-grid">
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <h3>Livraison Rapide</h3>
+                        <p>Livraison gratuite en 24-48h sur la plupart des produits</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3>Paiement Sécurisé</h3>
+                        <p>Transactions cryptées pour protéger vos informations</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-undo-alt"></i>
+                        </div>
+                        <h3>Retours Faciles</h3>
+                        <p>Retours acceptés sous 30 jours sans frais</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>Support 24/7</h3>
+                        <p>Notre équipe est disponible pour vous aider à tout moment</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+    <!--produits-->
+
+    <main id="produits" class="content-section">
+        <!--Accueil-->
+
+        <section id="accueil">
+            <div class="accueil-container2" style="height: 300px;">
+                <div class="titre">
+                    <div>
+                        <h1 style="font-size: 60px; text-decoration:underline; text-align:center">Nos Produits</h1><br>
+                        <p>
+                            Découvrez notre sélection de produits technologiques de pointe, allant des smartphones aux accessoires connectés. Profitez de nos offres exclusives et trouvez le produit qui vous convient le mieux.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!--Nouveautés-->
+        <section id="nouveautes">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Nouveautés</h2>
+                    <p>Découvrez nos dernières arrivées en matière de technologie</p>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-badge">Nouveau</div>
+                        <div class="product-image">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>Smartphone Pro X</h3>
+                            <p>Écran 6.7", 256GB, Appareil photo triple 108MP</p>
+                            <div class="product-price">
+                                <span class="current-price">195000 F</span>
+                                <span class="original-price">250000 F</span>
+                            </div>
+                            <div class="product-actions">
+                                <a href="#" class="btn btn-primary btn-small">Acheter</a>
+                                <button class="btn btn-outline btn-icon"><i class="far fa-heart"></i></button>
+                                <button class="btn btn-outline btn-icon"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-badge">Promo</div>
+                        <div class="product-image">
+                            <i class="fas fa-headphones"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>Écouteurs Pro Sound</h3>
+                            <p>Annulation de bruit active, autonomie 30h</p>
+                            <div class="product-price">
+                                <span class="current-price">8500 F</span>
+                                <span class="original-price">10000 F</span>
+                            </div>
+                            <div class="product-actions">
+                                <a href="#" class="btn btn-primary btn-small">Acheter</a>
+                                <button class="btn btn-outline btn-icon"><i class="far fa-heart"></i></button>
+                                <button class="btn btn-outline btn-icon"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-badge">Nouveau</div>
+                        <div class="product-image">
+                            <i class="fas fa-smartwatch"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>Smart Watch Elite</h3>
+                            <p>Suivi santé avancé, GPS intégré, étanche</p>
+                            <div class="product-price">
+                                <span class="current-price">19500 F</span>
+                            </div>
+                            <div class="product-actions">
+                                <a href="#" class="btn btn-primary btn-small">Acheter</a>
+                                <button class="btn btn-outline btn-icon"><i class="far fa-heart"></i></button>
+                                <button class="btn btn-outline btn-icon"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>Laptop Ultra Pro</h3>
+                            <p>Processeur i7, 16GB RAM, SSD 1TB, écran 4K</p>
+                            <div class="product-price">
+                                <span class="current-price">220000 F</span>
+                            </div>
+                            <div class="product-actions">
+                                <a href="#" class="btn btn-primary btn-small">Acheter</a>
+                                <button class="btn btn-outline btn-icon"><i class="far fa-heart"></i></button>
+                                <button class="btn btn-outline btn-icon"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ventes">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Meilleures Ventes</h2>
+                    <p>Les produits les plus populaires de notre boutique</p>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-badge">Bestseller</div>
+                        <div class="product-image">
+                            <i class="fas fa-tablet-alt"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>Tablette Pro 10</h3>
+                            <p>Écran 10.5", Stylo inclus, 128GB de stockage</p>
+                            <div class="product-price">
+                                <span class="current-price">280000 F</span>
+                            </div>
+                            <div class="product-actions">
+                                <a href="#" class="btn btn-primary btn-small">Acheter</a>
+                                <button class="btn btn-outline btn-icon"><i class="far fa-heart"></i></button>
+                                <button class="btn btn-outline btn-icon"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas fa-speaker"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>Enceinte Smart Sound</h3>
+                            <p>Son 360°, Assistant vocal intégré</p>
+                            <div class="product-price">
+                                <span class="current-price">150000 F</span>
+                            </div>
+                            <div class="product-actions">
+                                <a href="#" class="btn btn-primary btn-small">Acheter</a>
+                                <button class="btn btn-outline btn-icon"><i class="far fa-heart"></i></button>
+                                <button class="btn btn-outline btn-icon"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-badge">Bestseller</div>
+                        <div class="product-image">
+                            <i class="fas fa-vr-cardboard"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>Casque Réalité Virtuelle</h3>
+                            <p>Écran 4K, Tracking précis, Confort optimal</p>
+                            <div class="product-price">
+                                <span class="current-price">300000 F</span>
+                            </div>
+                            <div class="product-actions">
+                                <a href="#" class="btn btn-primary btn-small">Acheter</a>
+                                <button class="btn btn-outline btn-icon"><i class="far fa-heart"></i></button>
+                                <button class="btn btn-outline btn-icon"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas fa-drone"></i>
+                        </div>
+                        <div class="product-info">
+                            <h3>Drone Pro 4K</h3>
+                            <p>Caméra 4K, Autonomie 30min, GPS intégré</p>
+                            <div class="product-price">
+                                <span class="current-price">420000 F</span>
+                            </div>
+                            <div class="product-actions">
+                                <a href="#" class="btn btn-primary btn-small">Acheter</a>
+                                <button class="btn btn-outline btn-icon"><i class="far fa-heart"></i></button>
+                                <button class="btn btn-outline btn-icon"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TechZone</h3>
+                    <p>Votre destination pour les dernières innovations technologiques au meilleur prix.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Catégories</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Smartphones</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Ordinateurs Portables</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Tablettes</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Accessoires</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Maison Connectée</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Aide</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Contactez-nous</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Livraison</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Retours</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Garantie</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Inscrivez-vous pour recevoir nos offres exclusives</p>
+                    <form>
+                        <input type="email" placeholder="Votre email" style="padding: 10px; width: 100%; margin-bottom: 10px; border-radius: 4px; border: none;">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fas fa-paper-plane"></i> S'abonner</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 TechZone. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!--formlaire inscription-connexion -->
+    <div class="form-style" id="formlaire">
+        <!--connexion-->
+        <div class="page-connexion" id="login">
+            <div class="connexion-content">
+                <div class="retour-content">
+                    <button class="bt-retour" id="retour-c">X</button>
+                </div>
+                <h2>Connexion</h2>
+
+                <form action="" method="post">
+                    <label class="label-form" for="email">Email</label><br>
+                    <input class="input-form" type="text" id="email" name="email" required>
+
+                    <label class="label-form" for="password">Mot de passe</label><br>
+                    <input class="input-form" type="password" id="password" name="password" required>
+
+                    <button class="bt-form" type="submit">Se connecter</button>
+
+                    <div class="switch-form">
+                        <p>Pas encore de compte ? <a href="#" id="show-sign-in">Inscrivez-vous ici</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!--inscription-->
+        <div class="page-inscription" id="sign-in">
+            <div class="inscription-content">
+                <div class="retour-content">
+                    <button class="bt-retour" id="retour-i">X</button>
+                </div>
+                <h2>Inscription</h2>
+                <form action="" method="post">
+                    <label class="label-form" for="username">Nom d'utilisateur</label><br>
+                    <input class="input-form" type="text" id="username" name="username" required>
+
+                    <label class="label-form" for="email">Email</label><br>
+                    <input class="input-form" type="text" id="email" name="email" required>
+
+                    <label class="label-form" for="password">Mot de passe</label><br>
+                    <input class="input-form" type="password" id="password" name="password" required>
+
+                    <button class="bt-form" type="submit">S'inscrire</button>
+
+                    <div class="switch-form">
+                        <p>Déjà un compte ? <a href="#" id="show-login">Connectez-vous ici</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const menuLinks = document.querySelectorAll('nav ul li .lien-section');
+        const sections = document.querySelectorAll('.content-section');
+
+        menuLinks.forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+
+                // Retirer active de tous les liens du menu
+                menuLinks.forEach(l => l.classList.remove('active'));
+                // Ajouter active au lien cliqué
+                link.classList.add('active');
+
+                const targetId = link.dataset.section;
+
+                // Cacher toutes les sections, afficher la cible
+                sections.forEach(section => {
+                    if (section.id === targetId) {
+                        section.classList.add('active');
+                    } else {
+                        section.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // ========= PANIER ===========
+
+        // Sélectionner le bouton panier (id unique) et attacher un seul écouteur
+        const btpanier = document.querySelector('#bt-panier');
+        const panier = document.querySelector('#panier');
+        const closePanierBtn = document.querySelector('#retour-achat');
+
+        if (btpanier) {
+            btpanier.addEventListener('click', e => {
+                e.preventDefault();
+                if (!panier) return;
+                // Toggle simplement l'état ouvert/fermé du panneau panier
+                panier.classList.toggle('open');
+            });
+        }
+
+        if (closePanierBtn) {
+            closePanierBtn.addEventListener('click', e => {
+                e.preventDefault();
+                if (!panier) return;
+                // Fermer le panneau panier — enlever la classe 'open'
+                panier.classList.remove('open');
+                // au besoin, enlever aussi toute classe 'close' résiduelle
+                panier.classList.remove('close');
+            });
+        }
+
+        // ========= CATEGORIES MENU LATERAL ==========
+        // Corrections:
+        // - L'ID dans le HTML est `menu-categorie` (singulier), pas `menu-categories`.
+        // - La classe dans le HTML est `categorie-lien` (FR), pas `category-lien`.
+        // - Le menu est un seul élément (querySelector) et non une NodeList.
+        // - Ne pas réutiliser le même nom de variable dans la forEach (shadowing).
+        const categoriesMenu = document.querySelector('#menu-categorie'); // élément unique
+        const categoriesLinks = document.querySelectorAll('nav ul li .categorie-lien'); // classe corrigée
+
+        // Utiliser une classe CSS pour afficher/cacher proprement                    // (ajouter la règle CSS `#menu-categorie.open { display: block; }` si nécessaire)
+        // (ajouter la règle CSS `#menu-categorie.open { display: block; }` si nécessaire)
+        categoriesLinks.forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                if (!categoriesMenu) return;
+                categoriesMenu.classList.toggle('open');
+            });
+        });
+
+        // Fermer le panneau catégories via le bouton "Retour" à l'intérieur du panneau
+        const closeCategoriesBtn = document.querySelector('#close-categories');
+        if (closeCategoriesBtn) {
+            closeCategoriesBtn.addEventListener('click', e => {
+                e.preventDefault();
+                if (!categoriesMenu) return;
+                categoriesMenu.classList.remove('open');
+            });
+        }
+
+        // ========== 1. ANIMATIONS AU SCROLL ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configuration de l'observateur
+            const observerOptions = {
+                threshold: 0.1, // Déclenche quand 10% de l'élément est visible
+                rootMargin: '0px 0px -50px 0px' // Décale la zone de détection
+            };
+
+            // Création de l'observateur
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Quand l'élément devient visible
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            // Application aux cartes de catégories et produits
+            const elementsToAnimate = document.querySelectorAll(
+                '.category-card, .product-card,  .feature, .testimonial, .benefit'
+            );
+            elementsToAnimate.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+
+        // ========== MENU MOBILE ==========
+        const hamburger = document.querySelector('.hamburger');
+        const nav = document.querySelector('nav');
+        const navLinks = document.querySelectorAll('nav ul li a');
+
+        function toggleNav(open) {
+            document.body.classList.toggle('nav-open', open);
+            hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                toggleNav(!document.body.classList.contains('nav-open'));
+            });
+        }
+
+        // Fermer le menu en cliquant sur un lien (mobile)
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (document.body.classList.contains('nav-open')) toggleNav(false);
+            });
+        });
+
+        // ========== DEPLACER BOUTON CONNEXION EN MOBILE ==========
+        const connexion = document.querySelector('.connexion');
+        const navList = document.querySelector('nav ul');
+        let connexionPlaceholder = null;
+
+        function handleConnexionPlacement(e) {
+            if (e.matches) { // écran petit
+                if (connexion && navList && !document.querySelector('.nav-connexion-li')) {
+                    // create li wrapper and move connexion inside
+                    const li = document.createElement('li');
+                    li.className = 'nav-connexion-li';
+                    li.appendChild(connexion);
+                    navList.appendChild(li);
+                    connexionPlaceholder = li; // keep ref to restore
+                }
+            } else {
+                // écran large : remettre la connexion dans .content-connexion
+                const contentConnexion = document.querySelector('.content-connexion');
+                if (connexion && contentConnexion && connexionPlaceholder) {
+                    contentConnexion.appendChild(connexion);
+                    connexionPlaceholder.remove();
+                    connexionPlaceholder = null;
+                }
+            }
+        }
+
+        const mq = window.matchMedia('(max-width: 768px)');
+        // initial placement
+        handleConnexionPlacement(mq);
+        // écouter les changements de taille
+        mq.addListener(handleConnexionPlacement);
+
+        // ========== ANIMATION DU HEADER AU SCROLL ==========
+        const header = document.querySelector('header');
+        let lastScrollY = window.scrollY;
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(37, 99, 235, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+                header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.background = 'var(--primary)';
+                header.style.backdropFilter = 'none';
+                header.style.boxShadow = 'none';
+            }
+
+            // Animation de réduction du header
+            if (window.scrollY > lastScrollY && window.scrollY > 200) {
+                header.style.transform = 'translateY(-100%)';
+            } else {
+                header.style.transform = 'translateY(0)';
+            }
+
+            lastScrollY = window.scrollY;
+        });
+
+
+        // ========== ANIMATION DU COMPTEUR DE PRODUITS ==========
+        function animateValue(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                element.textContent = value.toLocaleString() + ' F';
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Animation des prix au scroll
+        const priceObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const priceElement = entry.target.querySelector('.current-price');
+                    if (priceElement) {
+                        const priceText = priceElement.textContent.replace(' F', '').replace(/\s/g, '');
+                        const priceValue = parseInt(priceText);
+                        if (!isNaN(priceValue)) {
+                            priceElement.style.opacity = '0';
+                            setTimeout(() => {
+                                animateValue(priceElement, 0, priceValue, 1000);
+                                priceElement.style.opacity = '1';
+                            }, 300);
+                        }
+                    }
+                }
+            });
+        }, {
+            threshold: 0.5
+        });
+
+        document.querySelectorAll('.product-card').forEach(card => {
+            priceObserver.observe(card);
+        });
+
+        // ========== EFFET DE PARTICULES DANS LA SECTION ABONNEMENT ==========
+        const subscriptionSection = document.getElementById('abonnement');
+
+        function createParticle() {
+            if (!subscriptionSection) return;
+
+            const particle = document.createElement('div');
+            particle.style.position = 'absolute';
+            particle.style.width = '4px';
+            particle.style.height = '4px';
+            particle.style.background = 'rgba(255, 255, 255, 0.5)';
+            particle.style.borderRadius = '50%';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = '0';
+            particle.style.pointerEvents = 'none';
+
+            subscriptionSection.appendChild(particle);
+
+            const animation = particle.animate([{
+                transform: 'translateY(0) scale(1)',
+                opacity: 1
+            }, {
+                transform: `translateY(${subscriptionSection.offsetHeight}px) scale(0.5)`,
+                opacity: 0
+            }], {
+                duration: 2000 + Math.random() * 3000,
+                easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+            });
+
+            animation.onfinish = () => particle.remove();
+        }
+
+        // Créer des particules périodiquement
+        setInterval(createParticle, 300);
+
+        // ========== ANIMATION DE LA BARRE DE RECHERCHE ==========
+        const searchInput = document.querySelector('.search-bar input');
+        const searchBar = document.querySelector('.search-bar');
+
+        if (searchInput) {
+            searchInput.addEventListener('focus', function() {
+                searchBar.style.transform = 'scale(1.05)';
+                searchBar.style.boxShadow = '0 5px 15px rgba(37, 99, 235, 0.3)';
+            });
+
+            searchInput.addEventListener('blur', function() {
+                searchBar.style.transform = 'scale(1)';
+                searchBar.style.boxShadow = 'none';
+            });
+        }
+
+        // ========== EFFET DE GRADIENT ANIMÉ DANS L'ACCUEIL (bleu / violet / vert / passages sombres) ==========
+        const accueilSection = document.querySelector('.accueil-container');
+
+        if (accueilSection) {
+            // Palette cible : bleu, violet, vert (hues approximatifs)
+            const palette = [210, 260, 150]; // bleu, violet, vert
+            let from = 0;
+            let to = 1;
+            let progress = 0; // 0..1 between from -> to
+            const speed = 0.0028; // ajuste la vitesse globale
+
+            function lerp(a, b, t) { return a + (b - a) * t; }
+
+            const timer = setInterval(() => {
+                progress += speed;
+                if (progress >= 1) {
+                    progress = 0;
+                    from = to;
+                    to = (to + 1) % palette.length;
+                }
+
+                // hue interpolés entre deux couleurs de la palette
+                const hue = lerp(palette[from], palette[to], progress);
+                const hue2 = (hue + 35) % 360;
+
+                // saturation : léger mouvement pour garder la couleur vivante
+                const sat = 60 + 18 * Math.sin(progress * Math.PI * 2 + from);
+
+                // lightness : on crée des passages sombres en variant fortement
+                // l1 oscille entre ~8% (presque noir) et ~36% (plus clair)
+                const l1 = 8 + 28 * (0.5 + 0.5 * Math.sin(progress * Math.PI * 2));
+                // l2 légèrement décalé, entre ~6% et ~26%
+                const l2 = 6 + 20 * (0.5 + 0.5 * Math.cos(progress * Math.PI * 2));
+
+                accueilSection.style.background = `linear-gradient(45deg, hsl(${hue.toFixed(1)}, ${Math.max(40, sat).toFixed(1)}%, ${l1.toFixed(1)}%), hsl(${hue2.toFixed(1)}, ${Math.max(40, (sat - 8)).toFixed(1)}%, ${l2.toFixed(1)}%))`;
+            }, 60);
+        }
+
+        // ===== Inscription / Connexion (gestion non intrusive sans modifier les ids/classes existants) =====
+        (function() {
+            const loginTrigger = document.getElementById('login-btn') || document.querySelector('.connexion');
+            const modal = document.getElementById('formlaire') || document.querySelector('.form-style');
+            const showSignInLink = document.getElementById('show-sign-in');
+            const showLoginLink = document.getElementById('show-login');
+            const loginForm = document.getElementById('login');
+            const signInForm = document.getElementById('sign-in');
+
+            if (!modal) {
+                // Rien à faire si le conteneur du formulaire est absent
+                if (loginTrigger) {
+                    loginTrigger.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        alert('Formulaire introuvable');
+                    });
+                }
+                return;
+            }
+
+            // Masquer le modal par défaut (au cas où CSS ne le ferait pas)
+            modal.style.display = 'none';
+            modal.setAttribute('aria-hidden', 'true');
+
+            function openForm() {
+                modal.style.display = 'flex';
+                modal.classList.add('open');
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                // Afficher la vue de connexion par défaut
+                if (loginForm) loginForm.style.display = 'flex';
+                if (signInForm) signInForm.style.display = 'none';
+                // focus sur le premier champ
+                const first = modal.querySelector('input, textarea, button, [tabindex]:not([tabindex="-1"])');
+                if (first) first.focus();
+                document.addEventListener('keydown', onKey);
+            }
+
+            function closeForm() {
+                modal.classList.remove('open');
+                modal.style.display = 'none';
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                document.removeEventListener('keydown', onKey);
+            }
+
+            function onKey(e) {
+                if (e.key === 'Escape') closeForm();
+            }
+
+            // Ouvrir via le bouton Connexion existant (ne modifie pas l'HTML)
+            if (loginTrigger) {
+                loginTrigger.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    openForm();
+                });
+            }
+
+            // Fermer si on clique sur l'overlay (le conteneur lui-même)
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) closeForm();
+            });
+
+            // Fermer via des éléments internes marqués (optionnel)
+            modal.querySelectorAll('[data-fp-close], .form-close, .bt-form-cancel').forEach(el => {
+                el.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    closeForm();
+                });
+            });
+
+            // Basculer entre connexion / inscription
+            if (showLoginLink) {
+                showLoginLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (signInForm) signInForm.style.display = 'none';
+                    if (loginForm) loginForm.style.display = 'flex';
+                });
+            }
+            if (showSignInLink) {
+                showSignInLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (loginForm) loginForm.style.display = 'none';
+                    if (signInForm) signInForm.style.display = 'flex';
+                });
+            }
+
+            // Exposer si besoin pour d'autres scripts
+            window.openFormModal = openForm;
+            window.closeFormModal = closeForm;
+        })();
+
+        //retour connexion
+
+        const btRetourc = document.getElementById('retour-c');
+        const btRetouri = document.getElementById('retour-i');
+        const formlaire = document.getElementById('formlaire');
+
+        if (btRetourc) {
+            btRetourc.addEventListener('click', e => {
+                e.preventDefault();
+                if (!formlaire) return;
+                formlaire.style.display = 'none';
+                formlaire.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+        }
+        if (btRetouri) {
+            btRetouri.addEventListener('click', e => {
+                e.preventDefault();
+                if (!formlaire) return;
+                formlaire.style.display = 'none';
+                formlaire.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+        }
+    </script>
+
+</body>
+
+</html>
